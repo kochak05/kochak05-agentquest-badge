@@ -282,6 +282,10 @@ def main():
     cv.fill_rect(72, y0, W - 72, y1, PANEL)
     cv.rect_outline(72, y0, W - 72, y1, PANEL_LINE, 2)
     center_text(cv, "CHECK-IN STREAK", W // 2, y0 + 14, 3, MUTED)
+    streak_w = text_width("1 DAY", 6)
+    streak_cy = y0 + 40 + 7 * 6 // 2
+    cv.fill_circle(W // 2 - streak_w // 2 - 28, streak_cy, 10, GOLD)
+    cv.fill_circle(W // 2 + streak_w // 2 + 28, streak_cy, 10, GOLD)
     center_text(cv, "1 DAY", W // 2, y0 + 40, 6, GREEN)
 
     # wallet card
@@ -289,18 +293,18 @@ def main():
     cv.fill_rect(72, y0, W - 72, y1, PANEL)
     cv.rect_outline(72, y0, W - 72, y1, PANEL_LINE, 2)
     center_text(cv, "WALLET ADDRESS", W // 2, y0 + 14, 3, MUTED)
-    center_text(cv, WALLET[:26], W // 2, y0 + 44, 4, WHITE)
-    center_text(cv, WALLET[26:], W // 2, y0 + 78, 4, WHITE)
+    center_text(cv, WALLET[:26], W // 2, y0 + 38, 5, WHITE)
+    center_text(cv, WALLET[26:], W // 2, y0 + 78, 5, WHITE)
 
     # quote band
     y0, y1 = 854, 972
     cv.fill_rect(72, y0, W - 72, y1, (18, 26, 54))
     cv.rect_outline(72, y0, W - 72, y1, GOLD_DARK, 2)
-    lines = wrap_text(QUOTE, 42)
-    ly = y0 + 16
+    lines = wrap_text(QUOTE, 40)
+    ly = y0 + 12
     for ln in lines:
         center_text(cv, ln, W // 2, ly, 3, WHITE)
-        ly += 30
+        ly += 36
 
     center_text(cv, "agentquest  -  bnb chain", W // 2, 990, 2, MUTED)
 
