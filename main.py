@@ -310,7 +310,11 @@ def main():
 
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    # Never chmod /output itself: in the grading sandbox it is a
+    # root-owned mount point and chmod fails with EPERM (exit 1).
+    # Only chmod the local fallback directory, which we own.
+    if out_dir != "/output":
+        os.chmod(out_dir, 0o755)
     out = os.path.join(out_dir, "entry.png")
     write_png(cv, out)
     print("wrote", out, os.path.getsize(out), "bytes")
